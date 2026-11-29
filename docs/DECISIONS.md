@@ -320,6 +320,14 @@ page, so it runs in a WebView fed with the API's signed form, not PayHere's Reac
 and native set-up. The WebView stops at Sethika's return or cancel address, and the app reads the order from the API;
 only the signed notification can make a gift *paid*, and closing the checkout is leaving it.
 
+**Needs, services, a leader's schedule, my giving and Today's requests on the phone, 2026-11-29 (F76-F84,
+PHASE-F-MOBILE F.10-F.13).** Asked for by the user. The app calls the endpoints the web already calls, so there is no API
+or schema change. A donor pledges to an institution's needs from its page or from the needs board, asks for a religious
+service there, and sees their service requests under My bookings and their gifts, receipts and pledges under My giving. A
+religious leader acting for their institution gets a Schedule tab to accept or decline assignments; staff answer booking
+requests on Today. Push for religious services is left out (F84): it needs a seed and, for leaders, a backend change,
+because a leader's text goes to a roster number that has no account.
+
 **Sandbox payment, 2026-11-09.** One real PayHere sandbox payment (Rs. 5,000, test Visa) went through end to
 end over an ngrok tunnel: notification accepted, order `Paid`, receipt `RCP-2026-000003`. PayHere refuses
 subdomains as merchant domains, so the root `ngrok-free.dev` is registered. `next dev` refuses a tunnel host's

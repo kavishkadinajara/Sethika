@@ -90,6 +90,20 @@ export function movedOn(failure: BookingFailure): boolean {
   return failure.code === "stale" || failure.code === "invalid_transition" || failure.code === "booking_not_found";
 }
 
+/** A request waiting for an answer, with the meal and day it is for. */
+export type WaitingRequest = { date: string; startTime: string; slot: Pick<SlotDay, "slotName" | "slotNameSi" | "slotNameTa">; booking: CalendarBooking };
+
+/** Every request in a list of slot-days, soonest first: what Today offers to accept or turn down (F83). */
+export function waitingRequests(days: SlotDay[]): WaitingRequest[] {
+  return days
+    .flatMap((day) =>
+      day.bookings
+        .filter((booking) => booking.status === "Requested")
+        .map((booking) => ({ date: day.date, startTime: day.startTime, slot: day, booking })),
+    )
+    .sort((a, b) => `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`));
+}
+
 /** How many requests a list of slot-days holds. */
 export function countRequests(days: SlotDay[]): number {
   return days.reduce((sum, day) => sum + day.bookings.filter((booking) => booking.status === "Requested").length, 0);

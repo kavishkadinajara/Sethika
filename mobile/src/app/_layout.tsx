@@ -91,6 +91,9 @@ function Routes() {
       <Stack.Screen name="(app)" />
       <Stack.Screen name="i/[slug]" options={backHeader} />
       <Stack.Screen name="change-password" options={backHeader} />
+      <Stack.Screen name="needs" options={backHeader} />
+      <Stack.Screen name="my-giving" options={backHeader} />
+      <Stack.Screen name="receipts/[id]" options={backHeader} />
       <Stack.Screen name="(auth)" />
     </Stack>
   );

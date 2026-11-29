@@ -8,6 +8,7 @@ import { mayOpenToday } from "@/bookings/today";
 import { useI18n } from "@/i18n/i18n-provider";
 import { isLanguage } from "@/i18n/translate";
 import { PushProvider } from "@/notifications/push-provider";
+import { mayOpenSchedule } from "@/services/schedule";
 import { tabBarLook } from "@/theme/tab-bar";
 import { usePalette } from "@/theme/use-theme";
 
@@ -24,7 +25,10 @@ export default function AppLayout() {
   );
 }
 
-/** Today shows only for staff who may read the calendar (F25). Hiding it is UX; the API decides. */
+/**
+ * Today shows only for staff who may read the calendar (F25), Schedule only for a religious leader
+ * acting for their institution (F79). Hiding them is UX; the API decides.
+ */
 function Tabs() {
   const palette = usePalette();
   const { t, language } = useI18n();
@@ -40,6 +44,10 @@ function Tabs() {
       <NativeTabs.Trigger name="today" hidden={!mayOpenToday(session, can)}>
         <NativeTabs.Trigger.Label>{t("App.tabs.today")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="sun.max" md="today" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="schedule" hidden={!mayOpenSchedule(session, can)}>
+        <NativeTabs.Trigger.Label>{t("App.tabs.schedule")}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="person.badge.clock" md="event_available" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="bookings">
         <NativeTabs.Trigger.Label>{t("App.tabs.bookings")}</NativeTabs.Trigger.Label>

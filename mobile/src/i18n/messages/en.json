@@ -413,7 +413,8 @@
       "explore": "Explore",
       "today": "Today",
       "bookings": "My bookings",
-      "profile": "Profile"
+      "profile": "Profile",
+      "schedule": "Schedule"
     },
     "explore": {
       "title": "Find a place to give",
@@ -528,7 +529,8 @@
     "panels": {
       "stale": "Some of today's figures could not be read.",
       "yourTable": "Your table",
-      "allBookings": "All my bookings"
+      "allBookings": "All my bookings",
+      "waiting": "Waiting for you"
     },
     "welcome": "Welcome back, {name}"
   },
@@ -549,7 +551,15 @@
     "booking": {
       "back": "Back",
       "standing": "Regular donor",
-      "served": "{bookingNo} marked as served."
+      "served": "{bookingNo} marked as served.",
+      "approve": "Accept",
+      "reject": "Do not accept",
+      "rejectReason": "Why not? The donor will read this.",
+      "reasonHint": "Kindly, in a sentence or two.",
+      "done": {
+        "approve": "{bookingNo} accepted. The donor has been texted.",
+        "reject": "{bookingNo} not accepted. The donor has been texted."
+      }
     }
   },
   "Giving": {
@@ -596,7 +606,228 @@
       "need_closed": "This need is no longer taking anything.",
       "online_giving_off": "This place is not taking online gifts right now.",
       "payment_not_found": "There is no such payment on this account.",
-      "phone_required": "Your account needs a confirmed phone number before you can give."
+      "phone_required": "Your account needs a confirmed phone number before you can give.",
+      "need_full": "There is not that much left of this need: others pledged first. Look again and pledge what is left.",
+      "need_wrong_status": "This need cannot take that step now. Look at the list again.",
+      "too_many_pledges": "You already have 5 open pledges on this need. Deliver or cancel one first.",
+      "pledge_not_open": "This pledge is already delivered or cancelled.",
+      "pledge_not_found": "There is no such pledge here.",
+      "donation_not_found": "There is no such receipt here. It may belong to another institution, or the link is wrong."
+    },
+    "pledge": {
+      "title": "Pledge to {need}",
+      "left": "{count} {unit} still needed.",
+      "signInFirst": "Sign in to pledge, so the institution knows who is coming. You will come back to this need.",
+      "institutionSession": "You are working in an institution. Pledges are made from your own account.",
+      "notAllowed": "This account cannot pledge.",
+      "quantity": "How many ({unit})",
+      "quantityInvalid": "Enter a number above zero, with at most two decimals.",
+      "cancel": "Not now",
+      "save": "Pledge"
+    },
+    "board": {
+      "onPage": "What we need",
+      "onPageIntro": "Pledge what you can bring.",
+      "deadline": "By {date}",
+      "pledge": "Pledge",
+      "allPledged": "All of this is pledged. Thank you.",
+      "pledged": "Your pledge is recorded. Thank you.",
+      "title": "Needs board",
+      "intro": "What institutions are asking for right now. Pledge what you can bring, and the institution records it when it arrives.",
+      "category": "Category",
+      "all": "All",
+      "none": "No institution has an open need right now.",
+      "noMatch": "No open need matches what you chose."
+    },
+    "progress": {
+      "figures": "{received} received, {pledged} spoken for, of {needed} {unit}"
+    },
+    "priority": {
+      "Urgent": "Urgent"
+    },
+    "myPledges": {
+      "title": "My pledges",
+      "none": "You have not pledged to any need yet.",
+      "seeBoard": "See the needs board",
+      "status": {
+        "Pledged": "Waiting for delivery",
+        "Delivered": "Delivered",
+        "Cancelled": "Cancelled"
+      },
+      "promised": "Promised {count} {unit}",
+      "expected": "expected {date}",
+      "came": "{count} {unit} received",
+      "reasonShown": "Reason: {reason}",
+      "receipt": "Receipt",
+      "cancel": "Cancel my pledge",
+      "cancelled": "Your pledge is cancelled."
+    },
+    "mine": {
+      "title": "My giving",
+      "intro": "The gifts institutions have recorded for you, with their receipts.",
+      "retry": "Try again",
+      "none": "No gifts recorded for you yet. When an institution records your gift, its receipt appears here.",
+      "void": "VOID",
+      "receipt": "Receipt"
+    },
+    "receipt": {
+      "label": "Receipt {receiptNo}",
+      "signIn": "Sign in to see this receipt.",
+      "void": "VOID",
+      "voidedOn": "Voided on {date} by {name}.",
+      "voidReason": "Reason: {reason}",
+      "title": "Receipt",
+      "receivedFrom": "Received from",
+      "amount": "Amount",
+      "method": "Paid by",
+      "items": "Items",
+      "quantity": "How many",
+      "estimatedValue": "Worth about",
+      "given": "Given on",
+      "note": "Note",
+      "recordedBy": "Recorded by",
+      "recordedOn": "{name}, {date} at {time}",
+      "thanks": "With thanks for your gift.",
+      "notTax": "An acknowledgement of a gift received, issued through Sethika. It is not a tax receipt."
+    },
+    "money": "LKR {amount}",
+    "methods": {
+      "CASH": "Cash",
+      "BANK_TRANSFER": "Bank transfer",
+      "CHEQUE": "Cheque",
+      "CARD": "Card",
+      "PAYHERE": "Online (PayHere)"
+    },
+    "itemsCounted": "{items} ({count})"
+  },
+  "Services": {
+    "status": {
+      "Requested": "Waiting for a reply",
+      "Approved": "Confirmed",
+      "Rejected": "Not accepted",
+      "Cancelled": "Cancelled",
+      "Completed": "Held"
+    },
+    "duration": {
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "minutes": "{count} min",
+      "hoursMinutes": "{hours, plural, one {# hour} other {# hours}} {minutes} min"
+    },
+    "errors": {
+      "service_not_found": "This service is no longer offered.",
+      "service_inactive": "This service is not taking requests just now.",
+      "institution_not_active": "This place is not taking requests just now.",
+      "not_on_the_grid": "Please choose a start time on the quarter hour.",
+      "location_not_offered": "This service is not held there.",
+      "address_required": "Please give the address where it will be held.",
+      "too_soon": "That day is too soon to ask for. Please choose a later day.",
+      "too_far": "That day is too far ahead to ask for yet.",
+      "phone_required": "Your account needs a confirmed phone number before you can ask.",
+      "invalid_details": "Some details need fixing.",
+      "appointment_not_found": "We could not find this appointment.",
+      "invalid_transition": "This appointment has already changed. The list has been refreshed.",
+      "cancel_window_closed": "It is too late to cancel this yourself. Please call the institution.",
+      "too_early": "It can be marked as held only once it has ended.",
+      "already_over": "This appointment has already ended.",
+      "reason_required": "Please give a reason.",
+      "reason_too_long": "Please keep the reason under 300 characters.",
+      "stale": "Someone else changed this just now. It has been refreshed; please check and try again.",
+      "not_assigned": "That leader is not assigned to this appointment.",
+      "leader_unavailable": "That leader is not on your roster, or is inactive.",
+      "not_a_leader": "Your account is not on this institution's roster of leaders."
+    },
+    "offered": {
+      "title": "Religious services",
+      "intro": "Ask them to hold a service for you. They confirm each request and send their religious leaders.",
+      "about": "About {duration}",
+      "where": {
+        "AtInstitution": "Held at the institution",
+        "AtDonorPlace": "Held at your home",
+        "Either": "At the institution or at your home"
+      },
+      "advance": "{min, plural, =0 {Can be asked for the same day} one {Ask at least a day ahead} other {Ask at least # days ahead}}",
+      "ask": "Ask for this service"
+    },
+    "sheet": {
+      "signInFirst": "Sign in to ask for this service. It takes a minute, and we will bring you straight back here.",
+      "institutionSession": "You are signed in for an institution. To ask as yourself, sign out and sign in again without choosing an institution.",
+      "notAllowed": "This account cannot ask for services.",
+      "date": "Which day?",
+      "dateHint": "The days they take requests for.",
+      "dateRequired": "Please choose a day.",
+      "notOffered": "Not open for requests",
+      "time": "Starting at",
+      "timeHint": "It would end at about {end}.",
+      "where": "Where?",
+      "atInstitution": "At {institution}",
+      "atHome": "At my home",
+      "address": "Address",
+      "addressHint": "Where the leaders should come. Only the institution sees it.",
+      "addressRequired": "Please give the address.",
+      "occasion": "Occasion (optional)",
+      "occasionHint": "A house-warming, an anniversary, a remembrance...",
+      "note": "A note for them (optional)",
+      "noteHint": "Anything they should know.",
+      "approvalNote": "They confirm each request and assign their leaders. We will text you their reply.",
+      "submit": "Send request",
+      "done": "Request sent",
+      "appointmentNo": "Your request number",
+      "doneNext": "We will text you when they reply.",
+      "seeMine": "See my service requests",
+      "close": "Close",
+      "earlier": "15 minutes earlier",
+      "later": "15 minutes later"
+    },
+    "mine": {
+      "title": "My service requests",
+      "intro": "The religious services you have asked for, and those still to come.",
+      "loadFailed": "Could not load your requests.",
+      "retry": "Try again",
+      "none": "You have not asked for a religious service yet.",
+      "find": "Find a place",
+      "upcoming": "Coming up",
+      "noneUpcoming": "Nothing coming up.",
+      "past": "Earlier",
+      "when": "{days, plural, =0 {Today} =1 {Tomorrow} other {In # days}}",
+      "atHome": "At your home",
+      "atInstitution": "At the institution",
+      "rejectedBecause": "Not accepted: {reason}",
+      "cancelledBecause": "Cancelled: {reason}",
+      "waiting": "Waiting for their reply. We will text you.",
+      "cancel": "Cancel request",
+      "cancelSheet": {
+        "title": "Cancel this request?",
+        "description": "{appointmentNo}. The leaders will be told they are not needed.",
+        "reason": "Reason (optional)",
+        "reasonHint": "The institution will see it.",
+        "keep": "Keep request",
+        "confirm": "Cancel request",
+        "done": "{appointmentNo} is cancelled."
+      }
+    },
+    "schedule": {
+      "title": "My schedule",
+      "intro": "The services you are assigned to that are still to come. Please answer each, so the institution knows who is coming.",
+      "retry": "Try again",
+      "none": "Nothing assigned to you yet.",
+      "response": {
+        "Pending": "Please answer",
+        "Accepted": "You accepted"
+      },
+      "atDonor": "At the donor's home: {address}",
+      "atInstitution": "At the institution",
+      "accept": "Accept",
+      "decline": "I cannot come",
+      "declinedToast": "The institution is told you cannot come to {appointmentNo}.",
+      "declineSheet": {
+        "title": "Cannot come?",
+        "description": "{appointmentNo}. Your time is freed and the institution assigns someone else.",
+        "reason": "Reason (optional)",
+        "reasonHint": "The institution will see it.",
+        "keep": "Go back",
+        "confirm": "I cannot come"
+      },
+      "acceptedToast": "You accepted {appointmentNo}."
     }
   }
 }

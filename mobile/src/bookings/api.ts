@@ -73,6 +73,14 @@ export function createBookingApi(signedIn: Fetch, anonymous: Fetch = (path) => g
     /** Marks a confirmed booking served (F24). It cannot be undone. */
     markServed: (bookingNo: string): Promise<BookingResult<unknown>> =>
       read(() => signedIn(`/api/institution/bookings/${encodeURIComponent(bookingNo)}/complete`, { method: "POST" })),
+
+    /** Accepts a request (F83); the donor is texted. */
+    approve: (bookingNo: string): Promise<BookingResult<unknown>> =>
+      read(() => signedIn(`/api/institution/bookings/${encodeURIComponent(bookingNo)}/approve`, { method: "POST" })),
+
+    /** Turns a request down with the reason the donor reads (F83); the API requires one. */
+    reject: (bookingNo: string, reason: string): Promise<BookingResult<unknown>> =>
+      read(() => signedIn(`/api/institution/bookings/${encodeURIComponent(bookingNo)}/reject`, post({ reason }))),
   };
 }
 
