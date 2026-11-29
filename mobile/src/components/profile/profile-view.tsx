@@ -216,6 +216,8 @@ function Giving() {
           <Icon name="forward" size={18} color={palette.line} />
         </Pressable>
       )}
+
+      <Button label={t("Giving.mine.title")} variant="secondary" icon="give" onPress={() => router.push("/my-giving")} />
     </>
   );
 }

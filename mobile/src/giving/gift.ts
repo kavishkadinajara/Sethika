@@ -78,7 +78,20 @@ export function payHereReturn(url: string, orderId: string): { left: boolean } |
 }
 
 /** The giving codes with their own sentence (DonationErrors, plan 09), as on the web. */
-const GIVING_CODES = ["invalid_details", "need_not_found", "need_closed", "online_giving_off", "payment_not_found", "phone_required"] as const;
+const GIVING_CODES = [
+  "invalid_details",
+  "need_not_found",
+  "need_closed",
+  "need_full",
+  "need_wrong_status",
+  "too_many_pledges",
+  "pledge_not_open",
+  "pledge_not_found",
+  "donation_not_found",
+  "online_giving_off",
+  "payment_not_found",
+  "phone_required",
+] as const;
 
 /** The message that explains a refused gift; anything else is said as a booking failure is (session, network). */
 export function givingErrorKey(failure: BookingFailure): MessageKey {

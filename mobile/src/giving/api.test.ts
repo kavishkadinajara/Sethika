@@ -36,3 +36,35 @@ describe("createGivingApi", () => {
     expect(await offline.getMyPayment("o-1")).toEqual({ ok: false, failure: { status: 0, code: null, fields: [] } });
   });
 });
+
+describe("the needs calls", () => {
+  it("reads an institution's needs and the lookups without a session", async () => {
+    const anonymous: string[] = [];
+    const api = createGivingApi(
+      async () => {
+        throw new Error("signed in");
+      },
+      async (path) => {
+        anonymous.push(path);
+        return json(200, []);
+      },
+    );
+
+    expect(await api.listNeeds("sri bodhi")).toEqual({ ok: true, value: [] });
+    await api.getNeedLookups();
+    expect(anonymous).toEqual(["/api/needs?institution=sri%20bodhi", "/api/needs/lookups"]);
+  });
+
+  it("pledges on the donor's session", async () => {
+    const calls: { path: string; init?: RequestInit }[] = [];
+    const api = createGivingApi(async (path, init) => {
+      calls.push({ path, init });
+      return json(201, { publicId: "p-1" });
+    });
+
+    expect(await api.pledge("n-1", 2.5, null)).toEqual({ ok: true, value: { publicId: "p-1" } });
+    expect(calls[0].path).toBe("/api/needs/n-1/pledges");
+    expect(calls[0].init?.method).toBe("POST");
+    expect(JSON.parse(calls[0].init?.body as string)).toEqual({ quantity: 2.5, expectedDate: null });
+  });
+});

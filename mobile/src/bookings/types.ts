@@ -1,3 +1,5 @@
+import type { PublicServiceType } from "@/services/types";
+
 /*  The donor booking API's shapes (DonorBookingEndpoints.cs, IDonorBookingQueries.cs), as JSON
     sends them; the same as web/lib/bookings/types.ts, copied rather than imported. Dates are
     "yyyy-MM-dd" and times "HH:mm", both Colombo wall time; ids are the public ones (a slot's
@@ -49,6 +51,8 @@ export type PublicInstitution = PublicInstitutionSummary & {
   /** The institution takes gifts online through its own PayHere account (plan 09, M10). */
   givesOnline: boolean;
   slots: PublicMealSlot[];
+  /** Religious services it takes requests for; empty while its SERVICES module is off (V25, V26). */
+  services: PublicServiceType[];
 };
 
 /** A meal open on the searched day (SearchEndpoints.cs, plan 06), and what is left of it. */

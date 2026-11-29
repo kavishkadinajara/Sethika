@@ -8,12 +8,14 @@ import { canChoose, dayState, dayWords, slotDays } from "@/bookings/availability
 import { addMonths, colomboToday, maskDays, monthOf, monthWindow } from "@/bookings/calendar";
 import { bookingErrorKey, type BookingFailure } from "@/bookings/errors";
 import { formatLkr, inLocale, localName } from "@/bookings/names";
-import { bookingReturnPath, giveReturnPath } from "@/bookings/return-path";
+import { bookingReturnPath, giveReturnPath, pledgeReturnPath, serviceReturnPath } from "@/bookings/return-path";
 import type { Availability, DayAvailability, PublicInstitution, PublicMealSlot } from "@/bookings/types";
 import { useDates } from "@/bookings/use-dates";
 import { Button } from "@/components/button";
 import { Icon, type IconName } from "@/components/icon";
 import { GiveSheet } from "@/components/giving/give-sheet";
+import { InstitutionNeeds } from "@/components/giving/institution-needs";
+import { ServicesOffered } from "@/components/services/services-offered";
 import { Card, FormError, SectionTitle } from "@/components/screen";
 import { Text } from "@/components/text";
 import { useI18n } from "@/i18n/i18n-provider";
@@ -31,6 +33,10 @@ type Props = {
   chosen: { slot: string; date: string } | null;
   /** The route asks for the give sheet: the donor back from signing in to give (M8). */
   give?: boolean;
+  /** A need named by the route: the donor back from signing in to pledge (M13). */
+  need?: string | null;
+  /** A service named by the route: the donor back from signing in to ask for it. */
+  service?: string | null;
 };
 
 /**
@@ -38,7 +44,7 @@ type Props = {
  * and a month of the chosen meal's days as bowls. Choosing an open day opens the booking sheet;
  * booking asks for a sign-in there, and the donor comes back to this meal and day.
  */
-export function InstitutionPage({ slug, chosen, give = false }: Props) {
+export function InstitutionPage({ slug, chosen, give = false, need = null, service = null }: Props) {
   const { t, language } = useI18n();
   const api = useBookingApi();
   const session = useSession();
@@ -195,6 +201,12 @@ export function InstitutionPage({ slug, chosen, give = false }: Props) {
         />
       )}
 
+      <InstitutionNeeds
+        slug={slug}
+        pledgeTo={need}
+        onSignIn={(screen, needId) => router.push({ pathname: screen, params: { next: pledgeReturnPath(slug, needId) } })}
+      />
+
       {institution.slots.length === 0 ? (
         <EmptyState message={t("Discover.noSlots")} />
       ) : (
@@ -271,6 +283,12 @@ export function InstitutionPage({ slug, chosen, give = false }: Props) {
           )}
         </>
       )}
+
+      <ServicesOffered
+        institution={institution}
+        askFor={service}
+        onSignIn={(screen, serviceId) => router.push({ pathname: screen, params: { next: serviceReturnPath(slug, serviceId) } })}
+      />
     </>
   );
 }

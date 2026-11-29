@@ -2163,3 +2163,13 @@ The other 33 `Giving` strings in `mobile/src/i18n/messages` are copied from the 
 | `Giving.give.checkoutTitle` | Pay on PayHere | PayHere හරහා ගෙවන්න | PayHere மூலம் செலுத்துங்கள் |
 | `Giving.give.checkoutFailed` | PayHere's page did not open. Check your connection and try again. | PayHere පිටුව විවෘත වුණේ නැහැ. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න. | PayHere பக்கம் திறக்கவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள். |
 | `Giving.return.receiptNo` | Receipt number | රිසිට්පත් අංකය | ரசீது எண் |
+
+## Needs, services and the leader's schedule on the phone (2026-11-29, `App`, `Services`, plan F, F.10-F.13)
+
+The other new `Giving`, `Services` and `Calendar` strings in `mobile/src/i18n/messages` are copied from the web's, and are reviewed there.
+
+| Key | English (source) | Sinhala (draft) | Tamil (draft) |
+|---|---|---|---|
+| `App.tabs.schedule` | Schedule | කාලසටහන | அட்டவணை |
+| `Services.sheet.earlier` | 15 minutes earlier | මිනිත්තු 15ක් කලින් | 15 நிமிடங்கள் முன்னதாக |
+| `Services.sheet.later` | 15 minutes later | මිනිත්තු 15ක් පසුව | 15 நிமிடங்கள் பின்னர் |

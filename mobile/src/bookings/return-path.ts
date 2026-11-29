@@ -15,6 +15,26 @@ export function giveReturnPath(slug: string): string {
   return `/i/${encodeURIComponent(slug)}?give=1`;
 }
 
+/** The institution screen with the pledge sheet open again on `need` (plan 09, M13). */
+export function pledgeReturnPath(slug: string, need: string): string {
+  return `/i/${encodeURIComponent(slug)}?need=${encodeURIComponent(need)}`;
+}
+
+/** The need a return path names, if it is a well-formed public id. */
+export function chosenNeed(params: { need?: unknown }): string | null {
+  return typeof params.need === "string" && /^[0-9a-fA-F-]{36}$/.test(params.need) ? params.need : null;
+}
+
+/** The institution screen with the service request sheet open again on `service` (Phase E). */
+export function serviceReturnPath(slug: string, service: string): string {
+  return `/i/${encodeURIComponent(slug)}?service=${encodeURIComponent(service)}`;
+}
+
+/** The service a return path names, if it is a well-formed public id. */
+export function chosenService(params: { service?: unknown }): string | null {
+  return typeof params.service === "string" && /^[0-9a-fA-F-]{36}$/.test(params.service) ? params.service : null;
+}
+
 /**
  * `next` if it is a route inside this app that sign-in may send the donor to, else null. Only
  * an institution screen qualifies; anything else (another scheme, "//host", a path outside /i/)

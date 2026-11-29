@@ -3,6 +3,7 @@ import { useState } from "react";
 import { DayFrame } from "@/components/bookings/day-frame";
 import { InstitutionDirectory } from "@/components/bookings/institution-directory";
 import { NearMe } from "@/components/bookings/near-me";
+import { NeedsBoardCard } from "@/components/giving/needs-board";
 import { Screen, SectionTitle } from "@/components/screen";
 import { useI18n } from "@/i18n/i18n-provider";
 
@@ -23,6 +24,7 @@ export default function ExploreScreen() {
       }}
     >
       <DayFrame refreshKey={pulls} />
+      <NeedsBoardCard />
       <SectionTitle>{t("App.explore.title")}</SectionTitle>
       <NearMe refreshKey={pulls} onSettled={settled}>
         <InstitutionDirectory refreshKey={pulls} onSettled={settled} />

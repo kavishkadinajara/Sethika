@@ -62,6 +62,7 @@ export function institution(overrides: Partial<PublicInstitution> = {}): PublicI
     longitude: 80.6,
     givesOnline: false,
     slots: [mealSlot()],
+    services: [],
     ...overrides,
   };
 }
